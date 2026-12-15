@@ -20,3 +20,5 @@ services:
         value: admin@smartfoodsaver.local
       - key: DEMO_ADMIN_PASSWORD
         sync: false
+      - key: DEMO_USER_PASSWORD
+        sync: false

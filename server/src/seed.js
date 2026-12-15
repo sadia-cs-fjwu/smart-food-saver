@@ -13,10 +13,9 @@ const Order = require("./models/Order");
 const SearchIndex = require("./models/SearchIndex");
 const User = require("./models/User");
 
-const demoSellerPassword = "FoodSaverDemo!2026";
-const demoCustomerPassword = "FoodSaverDemo!2026";
 const demoAdminEmail = process.env.DEMO_ADMIN_EMAIL || "admin@smartfoodsaver.local";
 const localAdminPassword = "AdminFood!2026";
+const localDemoUserPassword = "FoodSaverDemo!2026";
 const sellerNames = ["Daily Crumb Bakery", "Green Basket Market"];
 
 const listings = [
@@ -129,16 +128,23 @@ async function seedDatabaseIfEmpty() {
   const adminPassword =
     process.env.DEMO_ADMIN_PASSWORD ||
     (process.env.NODE_ENV === "production" ? "" : localAdminPassword);
+  const demoUserPassword =
+    process.env.DEMO_USER_PASSWORD ||
+    (process.env.NODE_ENV === "production" ? "" : localDemoUserPassword);
   if (adminPassword.length < 12) {
     throw new Error(
       "Set DEMO_ADMIN_PASSWORD to at least 12 characters before seeding an empty production database."
     );
   }
+  if (demoUserPassword.length < 12) {
+    throw new Error(
+      "Set DEMO_USER_PASSWORD to at least 12 characters before seeding an empty production database."
+    );
+  }
 
-  const [adminHash, sellerHash, customerHash] = await Promise.all([
+  const [adminHash, demoUserHash] = await Promise.all([
     bcrypt.hash(adminPassword, 12),
-    bcrypt.hash(demoSellerPassword, 12),
-    bcrypt.hash(demoCustomerPassword, 12),
+    bcrypt.hash(demoUserPassword, 12),
   ]);
   const users = await User.create([
     {
@@ -150,25 +156,25 @@ async function seedDatabaseIfEmpty() {
     {
       name: sellerNames[0],
       email: "daily.crumb.bakery@example.com",
-      passwordHash: sellerHash,
+      passwordHash: demoUserHash,
       role: "seller",
     },
     {
       name: sellerNames[1],
       email: "green.basket.market@example.com",
-      passwordHash: sellerHash,
+      passwordHash: demoUserHash,
       role: "seller",
     },
     {
       name: "Ali Khan",
       email: "ali.customer@example.com",
-      passwordHash: customerHash,
+      passwordHash: demoUserHash,
       role: "customer",
     },
     {
       name: "Noor Ahmed",
       email: "noor.customer@example.com",
-      passwordHash: customerHash,
+      passwordHash: demoUserHash,
       role: "customer",
     },
   ]);

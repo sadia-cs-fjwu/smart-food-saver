@@ -42,7 +42,7 @@ For a local production-mode check, run `npm run build` and then `npm start`; Exp
 
 ## Demo accounts
 
-These accounts are created only when the application database is empty. The production administrator password must be supplied through `DEMO_ADMIN_PASSWORD`; do not use the local default on a public deployment.
+These accounts are created only when the application database is empty. Production requires private `DEMO_ADMIN_PASSWORD` and `DEMO_USER_PASSWORD` values (at least 12 characters each); the latter is shared by the four demo seller/customer accounts. Do not use the local defaults on a public deployment.
 
 | Role | Email | Local demo password |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Photos are stored as MongoDB binary data (maximum upload size 5 MB). Crawler log
 
 ## Deploy to Render
 
-The root `render.yaml` configures a single free web service. Connect the repository in Render, provide a MongoDB Atlas connection string as `MONGODB_URI`, and set a private `DEMO_ADMIN_PASSWORD` of at least 12 characters. Render generates `SESSION_SECRET`. The Express service serves the frontend build and API together.
+The root `render.yaml` configures a single free web service. Connect the repository in Render, provide a MongoDB Atlas connection string as `MONGODB_URI`, and set private `DEMO_ADMIN_PASSWORD` and `DEMO_USER_PASSWORD` values of at least 12 characters. Render generates `SESSION_SECRET`. The Express service serves the frontend build and API together.
 
 ## Live link
 
