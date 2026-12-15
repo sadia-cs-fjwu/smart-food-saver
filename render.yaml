@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: smart-food-saver
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DEMO_ADMIN_EMAIL
+        value: admin@smartfoodsaver.local
+      - key: DEMO_ADMIN_PASSWORD
+        sync: false

@@ -1,0 +1,16 @@
+{
+  "name": "smart-food-saver",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "npm install --prefix server && npm install --prefix website && npm run build --prefix website",
+    "start": "npm --prefix server start",
+    "dev": "concurrently --kill-others-on-fail --names \"server,website\" \"npm --prefix server run dev\" \"npm --prefix website run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
